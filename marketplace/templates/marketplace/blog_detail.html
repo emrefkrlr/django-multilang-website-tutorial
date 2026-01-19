@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{# 1. Navbar'daki riskli dil seçiciyi bu sayfa özelinde kapatıyoruz #}
+{# Not: base.html içindeki block isminin 'navbar_language_switcher' olduğundan emin ol #}
+{% block navbar_language_switcher %}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'index' %}">{% trans "Anasayfa" %}</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'blog_list' %}">{% trans "Blog" %}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ post.title }}</li>
+                </ol>
+            </nav>
+
+            <article>
+                <header class="mb-4">
+                    <h1 class="fw-bold mb-3">{{ post.title }}</h1>
+                    
+                    <div class="d-flex flex-wrap justify-content-between align-items-center bg-light p-3 rounded mb-4 shadow-sm">
+                        <div class="text-muted small">
+                            <i class="bi bi-calendar3"></i> 📅 {% trans "Yayınlanma tarihi:" %} {{ post.created_at|date:"d F Y" }}
+                        </div>
+                        
+                        <div class="language-switcher-buttons">
+                            <span class="small text-muted me-2">{% trans "Diğer dillerde oku:" %}</span>
+                            {% get_available_languages as LANGUAGES %}
+                            {% for lang_code, lang_name in LANGUAGES %}
+                                {% if lang_code != LANGUAGE_CODE %}
+                                    {# View dosyasındaki redirect mekanizması sayesinde bu link asla 404 vermez #}
+                                    <a href="/{{ lang_code }}/blog/{{ post.slug }}/" 
+                                       class="btn btn-sm btn-outline-primary py-0 px-2 fw-bold" 
+                                       style="font-size: 0.75rem; text-transform: uppercase;">
+                                        {{ lang_code }}
+                                    </a>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </header>
+
+                <section class="blog-post-content mb-5" style="line-height: 1.8; font-size: 1.15rem; color: #2c3e50; text-align: justify;">
+                    {{ post.content|linebreaks }}
+                </section>
+                
+                <footer class="mt-5 border-top pt-4 mb-5 text-center">
+                    <a href="{% url 'blog_list' %}" class="btn btn-outline-secondary px-4">
+                        &larr; {% trans "Tüm Yazılara Dön" %}
+                    </a>
+                </footer>
+            </article>
+        </div>
+    </div>
+</div>
+{% endblock %}

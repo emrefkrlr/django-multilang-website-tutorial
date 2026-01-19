@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-19 16:05+0000\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: core/settings.py:126
+msgid "German"
+msgstr "German"
+
+#: core/settings.py:127
+msgid "English"
+msgstr "English"
+
+#: core/settings.py:128
+msgid "French"
+msgstr "French"
+
+#: core/settings.py:129
+msgid "Italian"
+msgstr "Italian"
+
+#: marketplace/templates/marketplace/blog_list.html:6
+msgid "Blog Yazıları"
+msgstr "Blog Posts"
+
+#: marketplace/templates/marketplace/blog_list.html:17
+msgid "Devamını Oku"
+msgstr "Read More"
+
+#: marketplace/templates/marketplace/create_job.html:6
+msgid "Yeni İlan Oluştur"
+msgstr "Create a New Ad"
+
+#: marketplace/templates/marketplace/create_job.html:10
+msgid "Yayınla"
+msgstr "Publish"
+
+#: marketplace/templates/marketplace/index.html:9
+msgid "Kategoriler"
+msgstr "Categories"
+
+#: marketplace/templates/marketplace/index.html:12
+msgid "Hepsi"
+msgstr "All"
+
+#: marketplace/templates/marketplace/index.html:22
+msgid "Kantonlar"
+msgstr "Cantons"
+
+#: marketplace/templates/marketplace/index.html:25
+msgid "Tüm İsviçre"
+msgstr "All Switzerland"
+
+#: marketplace/templates/marketplace/index.html:40
+msgid "Son İlanlar"
+msgstr "Recent Ads"
+
+#: marketplace/templates/marketplace/index.html:41
+msgid "İlan Ver"
+msgstr "Place An Ad"
+
+#: marketplace/templates/marketplace/index.html:54
+msgid "Detaylar"
+msgstr "Details"
+
+#: marketplace/templates/marketplace/job_detail.html:8
+msgid "Anasayfa"
+msgstr "Homepage"
+
+#: marketplace/templates/marketplace/job_detail.html:20
+msgid "Kendi diline çevir"
+msgstr "Translate it into your own language"
+
+#: marketplace/templates/marketplace/job_detail.html:40
+msgid "Google Translate kullanılarak otomatik çevrilmiştir."
+msgstr "It is automatically translated using Google Translate."
+
+#: marketplace/templates/marketplace/job_detail.html:50
+msgid "İletişim"
+msgstr "Contact"
+
+#: marketplace/templates/marketplace/job_detail.html:52
+msgid "İlan sahibiyle iletişime geçmek için butona tıklayın."
+msgstr "Click the button to contact the ad owner."
+
+#: marketplace/templates/marketplace/job_detail.html:53
+msgid "Mesaj Gönder"
+msgstr "send a message"
+
+#: marketplace/templates/marketplace/job_detail.html:56
+#, fuzzy
+#| msgid "Bu ilana başvurmak için giriş yapmalısınız."
+msgid "İletişim bilgilerini görmek için giriş yapmalısınız."
+msgstr "You must log in to apply for this ad."
+
+#: marketplace/templates/marketplace/job_detail.html:58 templates/base.html:50
+msgid "Giriş Yap"
+msgstr "Login"
+
+#: marketplace/templates/marketplace/job_detail.html:65
+#, fuzzy
+#| msgid "İlan Ver"
+msgid "İlan Özeti"
+msgstr "Place An Ad"
+
+#: marketplace/templates/marketplace/job_detail.html:72
+#, fuzzy
+#| msgid "Kantonlar"
+msgid "Kanton"
+msgstr "Cantons"
+
+#: marketplace/templates/marketplace/job_detail.html:76
+msgid "Tip"
+msgstr "Type"
+
+#: marketplace/templates/marketplace/job_detail.html:78
+#, fuzzy
+#| msgid "İlan Ver"
+msgid "İş Veren"
+msgstr "Place An Ad"
+
+#: marketplace/templates/marketplace/job_detail.html:78
+msgid "İş Arayan"
+msgstr "Looking For A Job"
+
+#: marketplace/templates/marketplace/job_detail.html:107
+msgid "Çevrildi"
+msgstr "Translated"
+
+#: templates/base.html:16
+msgid "İş veya hizmet ara..."
+msgstr "Search for a job or service..."
+
+#: templates/base.html:38
+msgid "Blog"
+msgstr "Blog"
+
+#: templates/base.html:44
+msgid "Merhaba"
+msgstr "Hello"
+
+#: templates/base.html:47
+msgid "Çıkış Yap"
+msgstr "Logout"
+
+#: templates/base.html:51
+msgid "Kayıt Ol"
+msgstr "Sign Up"
+
+#~ msgid "Yapay Zeka Çevirisi"
+#~ msgstr "AI Translation"
+
+#~ msgid "İlan Hakkında"
+#~ msgstr "About The Ad"
+
+#~ msgid "Başvuru Yap"
+#~ msgstr "Make An Application"
+
+#~ msgid "İsviçre'de İş Bulun veya İlan Verin"
+#~ msgstr "Find Jobs or Post Ads in Switzerland"
+
+#~ msgid "Dört dilde pazar yeri deneyimi"
+#~ msgstr "Marketplace experience in four languages"

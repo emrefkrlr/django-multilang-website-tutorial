@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+
+    
+    <div class="col-md-3">
+        <h4 class="h6 text-uppercase fw-bold text-muted">{% trans "Kategoriler" %}</h4>
+        <div class="list-group mb-4 shadow-sm">
+            <a href="{% url 'index' %}" class="list-group-item list-group-item-action {% if not selected_category %}active{% endif %}">
+                {% trans "Hepsi" %}
+            </a>
+            {% for cat in categories %}
+                <a href="?category={{ cat.slug }}{% if selected_canton %}&canton={{ selected_canton }}{% endif %}" 
+                class="list-group-item list-group-item-action {% if selected_category == cat.slug %}active{% endif %}">
+                    {{ cat.name }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <h4 class="h6 text-uppercase fw-bold text-muted">{% trans "Kantonlar" %}</h4>
+        <div class="list-group shadow-sm">
+            <a href="{% url 'index' %}" class="list-group-item list-group-item-action {% if not selected_canton %}active{% endif %}">
+                {% trans "Tüm İsviçre" %}
+            </a>
+            {% for canton in cantons %}
+                <a href="?canton={{ canton.code }}{% if selected_category %}&category={{ selected_category }}{% endif %}" 
+                class="list-group-item list-group-item-action {% if selected_canton == canton.code %}active{% endif %}">
+                    {{ canton.name }} ({{ canton.code }})
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+
+
+
+    <div class="col-md-9">
+        <div class="d-flex justify-content-between mb-4">
+            <h2>{% trans "Son İlanlar" %}</h2>
+            <a href="{% url 'create_job' %}" class="btn btn-primary">{% trans "İlan Ver" %}</a>
+        </div>
+        {% for job in jobs %}
+        <div class="card mb-3 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <a href="{% url 'job_detail' job.pk %}" class="text-decoration-none text-dark">
+                        {{ job.title }}
+                    </a>
+                </h5>
+                <p class="card-text text-muted small">{{ job.description|truncatewords:15 }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge bg-light text-dark border">{{ job.canton.name }}</span>
+                    <a href="{% url 'job_detail' job.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Detaylar" %}</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+</div>
+{% endblock %}

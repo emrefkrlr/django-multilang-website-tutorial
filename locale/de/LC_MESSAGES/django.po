@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-19 16:05+0000\n"
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: core/settings.py:126
+msgid "German"
+msgstr "Deutsch"
+
+#: core/settings.py:127
+msgid "English"
+msgstr "Englisch"
+
+#: core/settings.py:128
+msgid "French"
+msgstr "Französisch"
+
+#: core/settings.py:129
+msgid "Italian"
+msgstr "Italienisch"
+
+#: marketplace/templates/marketplace/blog_list.html:6
+msgid "Blog Yazıları"
+msgstr "Blog-Beiträge"
+
+#: marketplace/templates/marketplace/blog_list.html:17
+msgid "Devamını Oku"
+msgstr "Lesen Sie Mehr"
+
+#: marketplace/templates/marketplace/create_job.html:6
+msgid "Yeni İlan Oluştur"
+msgstr "Neue Anzeige Erstellen"
+
+#: marketplace/templates/marketplace/create_job.html:10
+msgid "Yayınla"
+msgstr "Veröffentlichen"
+
+#: marketplace/templates/marketplace/index.html:9
+msgid "Kategoriler"
+msgstr "Kategorien"
+
+#: marketplace/templates/marketplace/index.html:12
+msgid "Hepsi"
+msgstr "Alle"
+
+#: marketplace/templates/marketplace/index.html:22
+msgid "Kantonlar"
+msgstr "Kantone"
+
+#: marketplace/templates/marketplace/index.html:25
+msgid "Tüm İsviçre"
+msgstr "Die Ganze Schweiz"
+
+#: marketplace/templates/marketplace/index.html:40
+msgid "Son İlanlar"
+msgstr "Neueste Anzeigen"
+
+#: marketplace/templates/marketplace/index.html:41
+msgid "İlan Ver"
+msgstr "Stellen Sie Eine Anzeige"
+
+#: marketplace/templates/marketplace/index.html:54
+msgid "Detaylar"
+msgstr "Details"
+
+#: marketplace/templates/marketplace/job_detail.html:8
+msgid "Anasayfa"
+msgstr "Startseite"
+
+#: marketplace/templates/marketplace/job_detail.html:20
+msgid "Kendi diline çevir"
+msgstr "In deine Sprache übersetzen"
+
+#: marketplace/templates/marketplace/job_detail.html:40
+msgid "Google Translate kullanılarak otomatik çevrilmiştir."
+msgstr "Automatisch mit Google Translate übersetzt."
+
+#: marketplace/templates/marketplace/job_detail.html:50
+msgid "İletişim"
+msgstr "Kontakt"
+
+#: marketplace/templates/marketplace/job_detail.html:52
+msgid "İlan sahibiyle iletişime geçmek için butona tıklayın."
+msgstr "Klicken Sie auf den Button, um den anzeigeninhaber zu kontaktieren."
+
+#: marketplace/templates/marketplace/job_detail.html:53
+msgid "Mesaj Gönder"
+msgstr "Nachricht Senden"
+
+#: marketplace/templates/marketplace/job_detail.html:56
+#, fuzzy
+#| msgid "Bu ilana başvurmak için giriş yapmalısınız."
+msgid "İletişim bilgilerini görmek için giriş yapmalısınız."
+msgstr "Sie müssen sich anmelden, um sich für diese Anzeige zu bewerben."
+
+#: marketplace/templates/marketplace/job_detail.html:58 templates/base.html:50
+msgid "Giriş Yap"
+msgstr "Anmelden"
+
+#: marketplace/templates/marketplace/job_detail.html:65
+#, fuzzy
+#| msgid "İlan Ver"
+msgid "İlan Özeti"
+msgstr "Stellen Sie Eine Anzeige"
+
+#: marketplace/templates/marketplace/job_detail.html:72
+#, fuzzy
+#| msgid "Kantonlar"
+msgid "Kanton"
+msgstr "Kantone"
+
+#: marketplace/templates/marketplace/job_detail.html:76
+msgid "Tip"
+msgstr "Typ"
+
+#: marketplace/templates/marketplace/job_detail.html:78
+#, fuzzy
+#| msgid "İlan Ver"
+msgid "İş Veren"
+msgstr "Stellen Sie Eine Anzeige"
+
+#: marketplace/templates/marketplace/job_detail.html:78
+msgid "İş Arayan"
+msgstr "Arbeitssuchende"
+
+#: marketplace/templates/marketplace/job_detail.html:107
+msgid "Çevrildi"
+msgstr "Übersetzt"
+
+#: templates/base.html:16
+msgid "İş veya hizmet ara..."
+msgstr "Suche nach Arbeit oder Service..."
+
+#: templates/base.html:38
+msgid "Blog"
+msgstr "Blog"
+
+#: templates/base.html:44
+msgid "Merhaba"
+msgstr "Guten Tag"
+
+#: templates/base.html:47
+msgid "Çıkış Yap"
+msgstr "Abmelden"
+
+#: templates/base.html:51
+msgid "Kayıt Ol"
+msgstr "Registrieren"
+
+#~ msgid "Yapay Zeka Çevirisi"
+#~ msgstr "Künstliche Intelligenz Übersetzung"
+
+#~ msgid "İlan Hakkında"
+#~ msgstr "Über Die Anzeige"
+
+#~ msgid "Başvuru Yap"
+#~ msgstr "Bewerben"
+
+#~ msgid "İsviçre'de İş Bulun veya İlan Verin"
+#~ msgstr "Jobs finden oder Inserieren in der Schweiz"
+
+#~ msgid "Dört dilde pazar yeri deneyimi"
+#~ msgstr "Marktplatzerfahrung in vier Sprachen"

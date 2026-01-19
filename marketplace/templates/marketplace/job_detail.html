@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="container mt-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'index' %}">{% trans "Anasayfa" %}</a></li>
+            <li class="breadcrumb-item active">{{ job.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h1 class="h2 mb-0">{{ job.title }}</h1>
+                        <button id="translate-btn" class="btn btn-outline-info btn-sm shadow-sm" onclick="runSmartTranslate()">
+                            ✨ {% trans "Kendi diline çevir" %}
+                        </button>
+                    </div>
+
+                    <div class="text-muted mb-4">
+                        <span class="badge bg-primary text-white">{{ job.category.name }}</span>
+                        <span class="ms-2">📍 {{ job.canton.name }}</span>
+                        <span class="ms-2">📅 {{ job.created_at|date:"d F Y" }}</span>
+                    </div>
+                    
+                    <hr>
+
+                    <div id="job-content-area" class="notranslate">
+                        <div id="original-content" class="job-description" style="white-space: pre-wrap; line-height: 1.6; font-size: 1.1rem;">
+                            {{ job.description }}
+                        </div>
+                    </div>
+
+                    <div id="translate-notice" class="mt-3 d-none">
+                        <small class="text-muted fst-italic">
+                            * {% trans "Google Translate kullanılarak otomatik çevrilmiştir." %}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 bg-light mb-4">
+                <div class="card-body text-center p-4">
+                    <h5 class="fw-bold mb-3">{% trans "İletişim" %}</h5>
+                    {% if user.is_authenticated %}
+                        <p class="text-muted small">{% trans "İlan sahibiyle iletişime geçmek için butona tıklayın." %}</p>
+                        <button class="btn btn-primary w-100 py-2 fw-bold">{% trans "Mesaj Gönder" %}</button>
+                    {% else %}
+                        <div class="alert alert-warning py-2 small">
+                            {% trans "İletişim bilgilerini görmek için giriş yapmalısınız." %}
+                        </div>
+                        <a href="{% url 'account_login' %}" class="btn btn-outline-primary w-100">{% trans "Giriş Yap" %}</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="fw-bold border-bottom pb-2">{% trans "İlan Özeti" %}</h6>
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">ID:</span>
+                            <span class="fw-bold">#{{ job.id }}</span>
+                        </li>
+                        <li class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">{% trans "Kanton" %}:</span>
+                            <span class="fw-bold">{{ job.canton.name }}</span>
+                        </li>
+                        <li class="d-flex justify-content-between">
+                            <span class="text-muted">{% trans "Tip" %}:</span>
+                            <span class="badge {% if job.is_employer %}bg-info{% else %}bg-warning text-dark{% endif %}">
+                                {% if job.is_employer %}{% trans "İş Veren" %}{% else %}{% trans "İş Arayan" %}{% endif %}
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="google_translate_element" style="display:none;"></div>
+
+<script type="text/javascript">
+    function runSmartTranslate() {
+        // İçeriği çevrilebilir yap
+        const contentArea = document.getElementById('job-content-area');
+        if(contentArea) contentArea.classList.remove('notranslate');
+        
+        // Google'ın dil seçicisini bulmaya çalış
+        var selectField = document.querySelector("select.goog-te-combo");
+        
+        if (selectField) {
+            // Django'nun aktif dilini (en, de, fr...) seç ve tetikle
+            selectField.value = "{{ LANGUAGE_CODE }}";
+            selectField.dispatchEvent(new Event('change'));
+            
+            // Kullanıcıya bilgi ver
+            document.getElementById('translate-notice').classList.remove('d-none');
+            const btn = document.getElementById('translate-btn');
+            btn.innerText = "✅ {% trans 'Çevrildi' %}";
+            btn.classList.replace('btn-outline-info', 'btn-success');
+        } else {
+            // Eğer widget yüklenemediyse (reklam engelleyici vb. yüzünden), 
+            // yedek plan olarak Google Translate sitesine yönlendir
+            const content = document.getElementById('original-content').innerText;
+            const targetLang = "{{ LANGUAGE_CODE }}";
+            window.open(`https://translate.google.com/?sl=auto&tl=${targetLang}&text=${encodeURIComponent(content)}&op=translate`, '_blank');
+        }
+    }
+</script>
+{% endblock %}
